@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Machine Gap</title>
+  <link rel="stylesheet" href="/static/style.css?v=8">
+</head>
+<body>
+  <div id="voice-bg"></div>
+
+  <button id="settings-toggle" class="settings-toggle" type="button" aria-expanded="false" aria-controls="settings-panel" aria-label="Open voice settings">
+    ⚙
+  </button>
+
+  <aside id="settings-panel" class="settings-panel" hidden>
+    <div class="settings-panel__header">
+      <p class="settings-panel__eyebrow">Voice settings</p>
+      <h2>Choose the voices</h2>
+      <p class="settings-panel__copy">Pick the voice, pitch, rate, reverb, and distortion for Agente 2 and Agente 1.</p>
+    </div>
+
+    <div class="voice-grid">
+      <section class="voice-card">
+        <div class="voice-card__head">
+          <h3>Agente 2</h3>
+          <button id="preview-voice-giuseppe" type="button">Preview hello</button>
+        </div>
+        <label class="voice-field">
+          <span>Voice</span>
+          <select id="voice-select-giuseppe"></select>
+        </label>
+        <label class="voice-slider">
+          <span>Pitch</span>
+          <input id="pitch-select-giuseppe" type="range" min="0.5" max="1.5" step="0.05">
+          <strong id="pitch-value-giuseppe"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Rate</span>
+          <input id="rate-select-giuseppe" type="range" min="0.5" max="2.0" step="0.05">
+          <strong id="rate-value-giuseppe"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Reverb</span>
+          <input id="reverb-select-giuseppe" type="range" min="0" max="1" step="0.01">
+          <strong id="reverb-value-giuseppe"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Dist</span>
+          <input id="distortion-select-giuseppe" type="range" min="0" max="1" step="0.01">
+          <strong id="distortion-value-giuseppe"></strong>
+        </label>
+      </section>
+
+      <section class="voice-card">
+        <div class="voice-card__head">
+          <h3>Agente 1</h3>
+          <button id="preview-voice-martina" type="button">Preview hello</button>
+        </div>
+        <label class="voice-field">
+          <span>Voice</span>
+          <select id="voice-select-martina"></select>
+        </label>
+        <label class="voice-slider">
+          <span>Pitch</span>
+          <input id="pitch-select-martina" type="range" min="0.5" max="1.5" step="0.05">
+          <strong id="pitch-value-martina"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Rate</span>
+          <input id="rate-select-martina" type="range" min="0.5" max="2.0" step="0.05">
+          <strong id="rate-value-martina"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Reverb</span>
+          <input id="reverb-select-martina" type="range" min="0" max="1" step="0.01">
+          <strong id="reverb-value-martina"></strong>
+        </label>
+        <label class="voice-slider">
+          <span>Dist</span>
+          <input id="distortion-select-martina" type="range" min="0" max="1" step="0.01">
+          <strong id="distortion-value-martina"></strong>
+        </label>
+      </section>
+    </div>
+
+    <button id="voice-toggle" class="voice-toggle" type="button">Enable voice</button>
+  </aside>
+
+  <main class="app-shell">
+    <section id="stage-input" class="stage stage-input">
+      <div class="landing-card">
+        <div class="hero-block">
+          <div class="hero-loader-orb loader-orb" aria-hidden="true">
+            <span class="loader-orb__wave loader-orb__wave--one"></span>
+            <span class="loader-orb__wave loader-orb__wave--two"></span>
+            <span class="loader-orb__wave loader-orb__wave--three"></span>
+          </div>
+          <p class="hero-copy">Everyone carries questions, doubts, and expectations. Share a thought about your future. Let two opposite intelligences discuss for you.</p>
+        </div>
+        <form id="form" class="composer">
+          <input id="input" type="text" placeholder="Enter your prompt..." autocomplete="off">
+          <button type="submit" aria-label="Submit prompt">→</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="stage-output" class="stage stage-output" style="display:none;">
+      <button id="conversation-back" class="conversation-back" type="button" aria-label="Torna alla pagina di input">←</button>
+      <div class="conversation-stage">
+        <div id="dialogue" class="dialogue"></div>
+        <div id="first-message-loader" class="first-message-loader" hidden aria-hidden="true">
+          <div class="loader-orb">
+            <span class="loader-orb__wave loader-orb__wave--one"></span>
+            <span class="loader-orb__wave loader-orb__wave--two"></span>
+            <span class="loader-orb__wave loader-orb__wave--three"></span>
+          </div>
+        </div>
+         <div id="metrics" class="metrics" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scripts are split into small files for readability -->
+  <script src="/static/scripts/logging.js?v=1"></script>
+  <script src="/static/scripts/tts.js?v=9"></script>
+  <script src="/static/scripts/chat.js?v=9"></script>
+  <script src="/static/scripts/api.js?v=3"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/addons/p5.sound.min.js"></script>
+    <script src="/static/scripts/voice-bg.js?v=edge-sound-waves-20260603-stronger"></script>
+  <script src="/static/scripts/main.js?v=7"></script>
+</body>
+</html>
